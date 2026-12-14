@@ -348,10 +348,13 @@
 (ag/use-package doom-modeline
   :ensure t
   :config
-  ;; show battery when viewing pdf
-  (doom-modeline-def-modeline 'pdf
-	'(bar window-number modals matches buffer-info pdf-pages)
-	'(compilation misc-info battery major-mode process vcs time))
+  ;; show battery when viewing pdf.  Do not restate doom-modeline's `pdf'
+  ;; segment list: upstream renames segments (`pdf-pages' is now
+  ;; `reader-pages'), and a stale name aborts this :config block with
+  ;; "X is not a defined segment".  Remove-then-add keeps this idempotent
+  ;; when this file is re-evaluated in a running Emacs.
+  (doom-modeline-remove-segment 'battery 'pdf)
+  (doom-modeline-add-segment 'battery 'misc-info :after 'pdf)
   :custom
   (doom-modeline-minor-modes t)
   (doom-modeline-enable-word-count t)
@@ -2085,8 +2088,9 @@ Index includes links and headings."
 
 ;; start emacs server
 (require 'server)
-(add-hook 'after-init-hook (lambda () (unless (server-running-p)
-										(server-start))))
+(add-hook 'after-init-hook (lambda ()
+                             (unless (eq t (server-running-p))
+                               (server-start))))
 (put 'set-goal-column 'disabled nil)
 
 (add-hook 'kill-emacs-hook

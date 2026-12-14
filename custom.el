@@ -17,7 +17,8 @@
  '(cua-mode t nil (cua-base))
  '(cua-prefix-override-inhibit-delay 0.2)
  '(custom-safe-themes
-   '("aee6ba1ddffe872d5703ccb7ef4391554e78f347e2250de42449d0b198927922"
+   '("3a477c3f35e1b6cee45dd439521fe96a984961ee5f09403916d2b0f18fe73254"
+	 "aee6ba1ddffe872d5703ccb7ef4391554e78f347e2250de42449d0b198927922"
 	 "ee8efa95d5d692bdf1a2c68d2890f0b4821022bf3d58a0ea94c023d204bdb491"
 	 "39761c77e9f98285a91afe8b7f72c2a85b31854049af68f02c4694d51e30aeb0"
 	 "6eda91c67f2f8683c44c15e49e182b10428cdb228c6f45c4ecc7ede068bdff62"
@@ -426,10 +427,8 @@
 					   (if (y-or-n-p "Tangle?") (org-babel-tangle)))
 					 nil t))
 	 (eval progn (org-tanglesync-mode t) (org-tanglesync-watch-mode))
-	 (eval org-tanglesync-mode t)
-	 (org-tanglesync-mode)
-	 (org-tanglesync-watch-mode)
-	 ))
+	 (eval org-tanglesync-mode t) (org-tanglesync-mode)
+	 (org-tanglesync-watch-mode)))
  '(scroll-bar-mode nil)
  '(tab-bar-show nil)
  '(tool-bar-mode nil)
