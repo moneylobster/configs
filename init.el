@@ -11,29 +11,29 @@
 
 
 ;; font fallback for glyphs
-;; (set-fontset-font "fontset-default" nil "Julia Mono")
-;; (set-fontset-font "fontset-default" '(#x2bb0 . #x2bff) "Cascadia Mono")
+(set-fontset-font "fontset-default" nil "Julia Mono")
+(set-fontset-font "fontset-default" '(#x2bb0 . #x2bff) "Cascadia Mono")
 
-;; (when (member "JuliaMono" (font-family-list))
-;;   (add-to-list 'default-frame-alist
-;;                '(font . "JuliaMono-8")))
+(when (member "JuliaMono" (font-family-list))
+  (add-to-list 'default-frame-alist
+               '(font . "JuliaMono-8")))
 
-(when (display-graphic-p)
-  (set-face-attribute 'default nil :family "scientifica" :height 110 :slant 'italic)
-  (set-face-attribute 'fixed-pitch nil :family "scientifica" :height 1.0 :slant 'italic)
-  (set-face-attribute 'variable-pitch nil :family "Swis721 BT" :height 0.7 :slant 'normal)
-  (set-face-attribute 'fixed-pitch-serif nil :family "CMU Serif" :height 1.0 :slant 'normal)
+;; (when (display-graphic-p)
+;;   (set-face-attribute 'default nil :family "scientifica" :height 110 :slant 'italic)
+;;   (set-face-attribute 'fixed-pitch nil :family "scientifica" :height 1.0 :slant 'italic)
+;;   (set-face-attribute 'variable-pitch nil :family "Swis721 BT" :height 0.7 :slant 'normal)
+;;   (set-face-attribute 'fixed-pitch-serif nil :family "CMU Serif" :height 1.0 :slant 'normal)
 
-  (set-fontset-font nil 'latin (font-spec :family "scientifica" :slant 'italic) nil 'prepend)
-  (set-fontset-font nil 'latin (font-spec :family "CozetteVector" :slant 'normal) nil 'append)
-  ;; Greek: Scientifica only has 50/144 glyphs; JuliaMono covers ά έ ή …
-  (set-fontset-font nil 'greek (font-spec :family "Arial") nil 'prepend)
-  (set-fontset-font nil 'greek (font-spec :family "JuliaMono" :slant 'italic) nil 'append)
-  (set-fontset-font nil 'greek (font-spec :family "scientifica" :slant 'italic) nil 'prepend)
-  ;; Cyrillic: Scientifica has none
-  (set-fontset-font nil 'cyrillic (font-spec :family "JuliaMono" :slant 'italic) nil 'prepend)
-  (set-fontset-font nil 'symbol (font-spec :family "Noto Sans Symbols") nil 'append)
-  (set-fontset-font nil 'emoji (font-spec :family "Noto Emoji") nil 'append))
+;;   (set-fontset-font nil 'latin (font-spec :family "scientifica" :slant 'italic) nil 'prepend)
+;;   (set-fontset-font nil 'latin (font-spec :family "CozetteVector" :slant 'normal) nil 'append)
+;;   ;; Greek: Scientifica only has 50/144 glyphs; JuliaMono covers ά έ ή …
+;;   (set-fontset-font nil 'greek (font-spec :family "Arial") nil 'prepend)
+;;   (set-fontset-font nil 'greek (font-spec :family "JuliaMono" :slant 'italic) nil 'append)
+;;   (set-fontset-font nil 'greek (font-spec :family "scientifica" :slant 'italic) nil 'prepend)
+;;   ;; Cyrillic: Scientifica has none
+;;   (set-fontset-font nil 'cyrillic (font-spec :family "JuliaMono" :slant 'italic) nil 'prepend)
+;;   (set-fontset-font nil 'symbol (font-spec :family "Noto Sans Symbols") nil 'append)
+;;   (set-fontset-font nil 'emoji (font-spec :family "Noto Emoji") nil 'append))
 
 (defun my/mixed-pitch-mode ()
   (mixed-pitch-mode 1)
