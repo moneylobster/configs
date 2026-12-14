@@ -1754,6 +1754,7 @@ its value at the REPL."
   :ensure t
   :defer t
   :config
+  (defconst ag/gptel-region-directive "You are an assistant in Emacs. Respond only to the question and respond very concisely. Do not use any markdown unless stated otherwise.")
   (defconst ag/gptel-org-directive
 	"You are an assistant writing directly into an Emacs Org-mode buffer. Your reply must be valid Org, never Markdown.
 
@@ -1791,18 +1792,14 @@ An ordered list of numbers with a magnitude.
 A rectangular array that acts on vectors.
 
 Be concise. Use Eval only when needed, batch it into one call, and comment each step.")
-  (setq gptel-directives
-        `((default . ,ag/gptel-org-directive)
-          (programming
-           . "You are a large language model and a careful programmer. Provide code and only code as output without any additional text, prompt or note.")
-          (writing
-           . "You are a large language model and a writing assistant. Respond concisely.")
-          (chat
-           . "You are a large language model and a conversation partner. Respond concisely.")))
-  (setq gptel-system-prompt (alist-get 'default gptel-directives))
   (setq gptel-default-mode 'org-mode)
   (setq gptel-include-reasoning nil)
   (setq gptel-org-convert-response nil)
+  (defun ag/gptel-directive ()
+	(cond
+	 ((use-region-p)                    ag/gptel-region-directive)
+	 ((bound-and-true-p gptel-mode)     ag/gptel-org-directive)
+	 (t (alist-get 'default gptel-directives))))
   (setf (alist-get 'org-mode gptel-prompt-prefix-alist) "* ")
   (setq gptel-model 'deepseek/deepseek-v4.1-flash-1017
 		gptel-backend (gptel-make-openai "OpenRouter"
